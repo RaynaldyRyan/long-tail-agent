@@ -1,0 +1,1 @@
+{"description":"AI monitoring agent for Solana long-tail tokens (Long Tail hackathon, AI agents track)","engines":{"node":">=18"},"name":"long-tail-agent","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"type":"module","version":"1.0.0"}
