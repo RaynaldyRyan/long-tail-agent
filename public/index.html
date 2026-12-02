@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Long Tail Agent — Solana token monitor</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Long Tail Agent</h1>
+      <p class="subtitle">AI monitoring agent for Solana long-tail tokens</p>
+    </div>
+    <div class="top-actions">
+      <span id="modeBadge" class="badge">Loading…</span>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <section id="modeBanner" class="banner" hidden></section>
+
+  <section class="loop" aria-label="Agent loop">
+    <div class="loop-head">
+      <h2>Agent loop</h2>
+      <span class="attribution">Data by Coingecko API</span>
+    </div>
+    <ol class="loop-steps">
+      <li><strong>1. Watch</strong><span>Solana watchlist + any mint you add</span></li>
+      <li><strong>2. Score</strong><span>Anomaly and risk from market + holder data</span></li>
+      <li><strong>3. Brief</strong><span>Plain-language explanation of what changed</span></li>
+      <li><strong>4. Act</strong><span>Alert, watch, or no action — prioritized for you</span></li>
+    </ol>
+  </section>
+
+  <section class="summary" id="summary"></section>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Watchlist</h2>
+        <span class="attribution">Data by Coingecko API</span>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <aside class="panel detail" id="detailPanel">
+      <div class="panel-head">
+        <h2>Agent brief</h2>
+        <span class="attribution">Data by Coingecko API</span>
+      </div>
+      <div id="detail">Select a token to see the full brief and Solana holder data.</div>
+      <form id="analyzeForm" class="analyze">
+        <h3>Analyze a mint</h3>
+        <label>
+          Solana mint address
+          <input id="mintInput" name="mint" placeholder="e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" required />
+        </label>
+        <button type="submit">Analyze</button>
+        <p id="analyzeError" class="error" role="alert"></p>
+      </form>
+    </aside>
+  </main>
+
+  <footer>
+    <span>Market data integration: Data by Coingecko API.</span>
+    <span>Solana data: read-only JSON-RPC (token supply and largest accounts).</span>
+    <span>Demo mode uses clearly labeled sample market data when no API key is configured.</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
